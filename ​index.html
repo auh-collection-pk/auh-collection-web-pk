@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUH COLLECTION — Gifts &amp; Curated Boxes</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f5f0;
+      --card: #ffffff;
+      --ink: #121214;
+      --muted: #6b7280;
+      --border: #e6e3dc;
+      --gold-soft: #f5ebd6;
+      --gold-ink: #6e5218;
+      --sale-bg: #b91c1c;
+      --admin-bg: #0f2544;
+      --admin-card: #16335c;
+      --admin-border: #284f85;
+      --danger: #991b1b;
+      --danger-soft: #fef2f2;
+      --ok: #166534;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Naskh Arabic", sans-serif;
+      background: #e9e6df;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 88px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; min-width: 0; }
+    .brand img, .brand svg { width: 38px; height: 38px; object-fit: cover; border-radius: 9px; flex-shrink: 0; }
+    .brand-title { font-size: 12.5px; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap; }
+    .brand-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .header-actions { display: flex; align-items: center; gap: 5px; }
+    .lang-switch {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 1px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--ink); color: #fff; }
+
+    .icon-btn {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      height: 32px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-dot {
+      position: absolute;
+      top: -4px;
+      inset-inline-end: -3px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .view { display: none; padding: 14px; }
+    .view.active { display: block; }
+
+    .hero-card {
+      background: linear-gradient(135deg, #161619 0%, #27272c 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
+      align-items: center;
+      cursor: pointer;
+      border: 1px solid #2e2e36;
+    }
+    .pill-gold {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold-ink);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .pill-sub {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      color: #f4f4f5;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      margin-inline-start: 4px;
+    }
+    .hero-title { font-size: 15.5px; font-weight: 800; line-height: 1.24; margin-bottom: 6px; }
+    .hero-desc { font-size: 11px; color: #d4d4d8; line-height: 1.4; margin-bottom: 10px; }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .hero-img { width: 100%; height: 138px; object-fit: cover; border-radius: 14px; background: #27272a; }
+    .dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 14px; }
+    .dot { width: 7px; height: 7px; border-radius: 999px; background: #d1d5db; border: none; cursor: pointer; }
+    .dot.active { width: 22px; background: var(--ink); }
+
+    .deals-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .thumbs { display: flex; gap: 5px; flex-shrink: 0; }
+    .thumbs img { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; border: 1px solid var(--border); }
+
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .sec-title { font-size: 15px; font-weight: 800; }
+    .sec-sub { font-size: 11px; color: var(--muted); }
+    .link-btn { border: none; background: transparent; color: var(--ink); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .prod-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .img-wrap { position: relative; margin-bottom: 8px; cursor: pointer; }
+    .prod-img { width: 100%; height: 122px; object-fit: cover; border-radius: 11px; display: block; }
+    .tag-badge {
+      position: absolute;
+      top: 6px;
+      inset-inline-end: 6px;
+      background: rgba(18, 18, 20, 0.86);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .off-badge {
+      position: absolute;
+      top: 6px;
+      inset-inline-start: 6px;
+      background: var(--sale-bg);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .prod-name { font-size: 12px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; cursor: pointer; }
+    .price-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; font-size: 12px; margin-bottom: 8px; }
+    .old-price { text-decoration: line-through; color: var(--muted); font-size: 10.5px; }
+    .btn-dark {
+      width: 100%;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-dark:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .reviews-rail { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .reviews-rail::-webkit-scrollbar { display: none; }
+    .review-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      min-width: 265px;
+      flex-shrink: 0;
+    }
+    #reviewsList .review-card, #view-bag .review-card { min-width: 0; }
+    .stars { color: #b45309; font-size: 12px; margin-bottom: 4px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px;
+      z-index: 25;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 2px;
+      border-radius: 11px;
+      font-size: 10.5px;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-btn.active { color: var(--ink); font-weight: 800; background: var(--surface); }
+
+    .wa-fab {
+      position: fixed;
+      bottom: 76px;
+      inset-inline-end: 16px;
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      border: 1px solid #15803d;
+      background: #16a34a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      z-index: 30;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 405px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 45;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: 78%;
+      max-width: 310px;
+      background: #fff;
+      height: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lockout-box {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .lockout-timer { font-size: 24px; font-weight: 900; margin-top: 6px; }
+    .admin-panel { background: var(--admin-bg); color: #fff; border-radius: 18px; padding: 14px; border: 1px solid var(--admin-border); }
+    .admin-card { background: var(--admin-card); border: 1px solid var(--admin-border); border-radius: 12px; padding: 12px; margin-top: 12px; }
+    .admin-input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--admin-border);
+      background: #0b1b33;
+      color: #fff;
+      font-size: 13px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 10px; color: #fde68a; font-weight: 700; }
+    .btn-gold { width: 100%; border: none; background: var(--gold-soft); color: var(--gold-ink); padding: 9px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+    .btn-outline { width: 100%; border: 1px solid var(--border); background: transparent; color: inherit; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .qty-controls { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 800; cursor: pointer; }
+    .msg-err { color: var(--danger); font-size: 12px; font-weight: 700; margin-top: 6px; }
+    .msg-ok { color: var(--ok); font-size: 12px; font-weight: 700; margin-top: 6px; }
+    .sync-pill { font-size: 10px; padding: 2px 7px; border-radius: 999px; background: #eef2ff; color: #1e3a8a; font-weight: 700; }
+    .toast {
+      position: fixed;
+      bottom: 134px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" id="brandTrigger" title="AUH COLLECTION">
+        <div id="logoContainer"></div>
+        <div>
+          <div class="brand-title">AUH COLLECTION</div>
+          <div class="brand-sub" data-i18n="tagline">Gifts &amp; Curated Boxes</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ur">اردو</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <button class="icon-btn" id="topSearchBtn" aria-label="Search">🔍</button>
+        <button class="icon-btn" id="topBagBtn" aria-label="Bag">
+          🛍️<span class="badge-dot" id="bagCount">0</span>
+        </button>
+        <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <section class="view active" id="view-home">
+      <div class="hero-card" id="heroCard">
+        <div>
+          <div>
+            <span class="pill-gold" id="heroBadge">TODAY'S SPECIAL OFFER</span>
+            <span class="pill-sub" id="heroSubBadge">Flat 25% OFF</span>
+          </div>
+          <h2 class="hero-title" id="heroTitle">Curated Gift Box</h2>
+          <p class="hero-desc" id="heroDesc">Watches, pens &amp; fragrances.</p>
+          <span class="hero-cta" id="heroCta">View Deal →</span>
+        </div>
+        <img class="hero-img" id="heroImg" alt="Offer" loading="lazy" />
+      </div>
+      <div class="dots" id="heroDots"></div>
+
+      <div class="deals-strip" id="dealsStrip">
+        <div>
+          <div class="pill-gold" style="margin-bottom:2px;" data-i18n="todaysDeals">TODAY'S DEALS</div>
+          <div style="font-size:12.5px;font-weight:800;" data-i18n="dealsDesc">Special Combo Packs - Save up to 30%</div>
+        </div>
+        <div class="thumbs">
+          <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=200&q=70" alt="" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1513885535751-8b9232bd345a?w=200&q=70" alt="" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=70" alt="" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h3 class="sec-title" data-i18n="collections">Browse Gift Collections</h3>
+        <button class="link-btn" data-go-cat="All" data-i18n="viewAll">View All →</button>
+      </div>
+      <div class="chips" id="homeChips"></div>
+
+      <div class="sec-head">
+        <h3 class="sec-title" data-i18n="featured">Featured / Latest Items</h3>
+        <button class="link-btn" data-go-cat="All" data-i18n="viewAll">View All →</button>
+      </div>
+      <div class="grid-2" id="featuredGrid"></div>
+
+      <div class="sec-head">
+        <div>
+          <h3 class="sec-title" data-i18n="reviewsTitle">Customer Reviews</h3>
+          <div class="sec-sub" data-i18n="reviewsSub">Approved by Admin · Real Customer Experiences</div>
+        </div>
+        <button class="link-btn" id="homeSeeReviewsBtn" data-i18n="seeAll">See All →</button>
+      </div>
+      <div class="reviews-rail" id="homeReviews"></div>
+    </section>
+
+    <!-- CATEGORIES VIEW -->
+    <section class="view" id="view-categories">
+      <input class="search-box" id="catSearch" type="text" placeholder="Search gift boxes, watches, cartons..." />
+      <div class="chips" id="catChips"></div>
+      <div class="grid-2" id="catGrid"></div>
+    </section>
+
+    <!-- REVIEWS VIEW -->
+    <section class="view" id="view-reviews">
+      <div class="sec-head">
+        <h3 class="sec-title" data-i18n="approvedReviews">Approved Customer Reviews</h3>
+      </div>
+      <div id="reviewsList"></div>
+
+      <div class="review-card" style="margin-top:14px;">
+        <div style="font-size:13px;font-weight:800;margin-bottom:8px;" data-i18n="submitReview">Submit a Review (Pending Admin Approval)</div>
+        <input class="search-box" id="revName" placeholder="Your Name" style="margin-bottom:8px;" />
+        <select class="search-box" id="revStars" style="margin-bottom:8px;">
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★☆ (4)</option>
+          <option value="3">★★★☆☆ (3)</option>
+        </select>
+        <textarea class="search-box" id="revText" rows="2" placeholder="Share your experience..."></textarea>
+        <button class="btn-dark" id="revSubmitBtn" data-i18n="sendApproval">Send for Approval</button>
+        <div id="revMsg"></div>
+      </div>
+    </section>
+
+    <!-- BAG VIEW -->
+    <section class="view" id="view-bag">
+      <h3 class="sec-title" style="margin-bottom:10px;" data-i18n="yourBag">Your Gift Bag</h3>
+      <div id="bagItems"></div>
+      <div id="bagTotal" style="font-weight:800;margin:12px 0;"></div>
+
+      <div class="review-card" style="margin-bottom:12px;">
+        <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">Delivery Details (No Account Needed)</div>
+        <input class="search-box" id="ordName" placeholder="Full Name" style="margin-bottom:8px;" />
+        <input class="search-box" id="ordPhone" placeholder="Mobile (+923001234567 or 03001234567)" style="margin-bottom:8px;" />
+        <select class="search-box" id="ordPayment" style="margin-bottom:8px;">
+          <option value="cod">Cash on Delivery (COD)</option>
+          <option value="whatsapp">WhatsApp Confirmation</option>
+        </select>
+        <textarea class="search-box" id="ordAddress" rows="2" placeholder="City &amp; Complete Address"></textarea>
+      </div>
+
+      <button class="btn-dark" id="checkoutBtn" data-i18n="orderWa">Order via WhatsApp</button>
+      <div id="orderMsg"></div>
+    </section>
+
+    <!-- HIDDEN ADMIN VIEW -->
+    <section class="view" id="view-admin">
+      <div class="admin-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div class="pill-gold" style="margin-bottom:4px;">OWNER PANEL</div>
+            <h3 style="font-size:16px;">AUH Admin Controls</h3>
+            <div id="adminAuthStatus" style="font-size:11px;color:#cbd5e1;">Mode: Firebase Auth</div>
+          </div>
+          <button class="btn-outline" id="adminLockBtn" style="width:auto;margin:0;padding:6px 12px;">Lock</button>
+        </div>
+
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-weight:800;font-size:13px;" id="prodFormTitle">Add / Edit Gift Item</span>
+            <button class="btn-outline" id="cancelEditBtn" style="width:auto;margin:0;padding:3px 8px;display:none;">Cancel Edit</button>
+          </div>
+          <input type="hidden" id="editProdId" />
+          <input class="admin-input" id="newProdName" placeholder="Item Name" />
+          <input class="admin-input" id="newProdCat" placeholder="Category (e.g. Gents Hampers, Cartons)" />
+          <input class="admin-input" id="newProdPrice" type="number" placeholder="Current / Sale Price (PKR)" />
+          <input class="admin-input" id="newProdOldPrice" type="number" placeholder="Old Price (optional, for cut price &amp; % OFF)" />
+          <input class="admin-input" id="newProdTag" placeholder="Badge (e.g. Popular, Limited Stock)" />
+          <label class="check-row"><input type="checkbox" id="newProdOnSale" /> Mark as Sale Item (shows in Sale filter)</label>
+          <select class="admin-input" id="newProdStatus">
+            <option value="Available">Available</option>
+            <option value="Made to Order">Made to Order</option>
+            <option value="Out of Stock">Out of Stock</option>
+          </select>
+          <label style="font-size:11px;color:#cbd5e1;">Upload from Gallery (JPG/PNG/WEBP, max 2MB)</label>
+          <input class="admin-input" id="newProdFile" type="file" accept="image/jpeg,image/png,image/webp" />
+          <input class="admin-input" id="newProdImg" placeholder="Or Image URL (optional)" />
+          <button class="btn-gold" id="addProdBtn">Save Item</button>
+          <div id="adminProdMsg" class="msg-ok" style="color:#fde68a;"></div>
+        </div>
+
+        <div class="admin-card">
+          <div style="font-weight:800;font-size:13px;margin-bottom:6px;">Manage Catalog Items (Edit / Delete)</div>
+          <div id="adminProdList"></div>
+        </div>
+
+        <div class="admin-card">
+          <div style="font-weight:800;font-size:13px;margin-bottom:6px;">Add Hero Sale Slide</div>
+          <input class="admin-input" id="slideTitle" placeholder="Slide Title (e.g. Eid Mega Sale)" />
+          <input class="admin-input" id="slideSubBadge" placeholder="Offer Tag (e.g. 50% OFF or 50% or more)" />
+          <input class="admin-input" id="slideCat" placeholder="Target Category (e.g. Sale or All)" />
+          <input class="admin-input" id="slideImg" placeholder="Slide Image URL (optional)" />
+          <button class="btn-gold" id="addSlideBtn">Add Slide</button>
+          <div id="slideMsg" class="msg-ok" style="color:#fde68a;"></div>
+        </div>
+
+        <div class="admin-card">
+          <div style="font-weight:800;font-size:13px;margin-bottom:6px;">Pending Reviews Approval</div>
+          <div id="pendingReviewsList"></div>
+        </div>
+
+        <div class="admin-card">
+          <div style="font-weight:800;font-size:13px;margin-bottom:6px;">Recent Orders</div>
+          <div id="adminOrdersList"></div>
+        </div>
+
+        <div class="admin-card">
+          <div style="font-weight:800;font-size:13px;margin-bottom:6px;">Security &amp; Brand Settings</div>
+          <label style="font-size:11px;color:#cbd5e1;">WhatsApp Number (digits only, e.g. 923001234567)</label>
+          <input class="admin-input" id="setWa" placeholder="923001234567" />
+
+          <label style="font-size:11px;color:#cbd5e1;">Custom Logo Image (JPG/PNG/WEBP, max 2MB)</label>
+          <input class="admin-input" id="setLogoFile" type="file" accept="image/jpeg,image/png,image/webp" />
+          <button class="btn-outline" id="resetLogoBtn">Reset to Default Crest</button>
+
+          <hr style="border-color:var(--admin-border);margin:12px 0;" />
+
+          <label style="font-size:11px;color:#fde68a;">Change Secret Search Code</label>
+          <input class="admin-input" id="setSecretCode" placeholder="New Secret Code" />
+
+          <button class="btn-gold" id="saveSettingsBtn">Save Settings</button>
+          <button class="btn-outline" id="firebaseSignOutBtn">Sign Out Firebase Email</button>
+          <div id="settingsMsg" class="msg-ok" style="color:#fde68a;"></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home">🏠<span data-i18n="navHome">Home</span></button>
+      <button class="nav-btn" data-tab="categories">🗂️<span data-i18n="navCategories">Categories</span></button>
+      <button class="nav-btn" data-tab="reviews">⭐<span data-i18n="navReviews">Reviews</span></button>
+      <button class="nav-btn" data-tab="bag">🛍️<span data-i18n="navBag">Bag</span></button>
+    </nav>
+
+    <button class="wa-fab" id="waFab" title="WhatsApp">WA</button>
+    <div style="position:fixed;bottom:134px;inset-inline-start:14px;z-index:24;">
+      <span class="sync-pill" id="syncStatus">Local Mode</span>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div class="drawer-backdrop" id="menuDrawer">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:14px;">AUH COLLECTION</strong>
+        <button class="icon-btn" id="menuCloseBtn">✕</button>
+      </div>
+      <button class="btn-outline" id="drawerHomeBtn" style="color:var(--ink);text-align:start;">🏠 Home</button>
+      <button class="btn-outline" id="drawerCatsBtn" style="color:var(--ink);text-align:start;">🗂️ All Collections</button>
+      <button class="btn-outline" id="drawerReviewsBtn" style="color:var(--ink);text-align:start;">⭐ Customer Reviews</button>
+      <button class="btn-outline" id="drawerBagBtn" style="color:var(--ink);text-align:start;">🛍️ Gift Bag</button>
+      <button class="btn-outline" id="drawerWaBtn" style="color:var(--ink);text-align:start;">💬 WhatsApp Support</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="prodModal">
+    <div class="modal-box" id="prodModalBody"></div>
+  </div>
+
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-box">
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">Owner Sign In</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Sign in with your authorized Firebase owner account.</p>
+      <div id="pinFormArea">
+        <div id="fbAuthFields">
+          <input class="search-box" id="fbEmail" type="email" autocomplete="username" placeholder="Owner Email" />
+          <input class="search-box" id="fbPassword" type="password" autocomplete="current-password" placeholder="Owner Password" />
+        </div>
+        <button class="btn-dark" id="pinSubmitBtn">Sign In &amp; Unlock Admin</button>
+        <div id="pinError" class="msg-err"></div>
+      </div>
+      <div id="lockoutArea" class="lockout-box" style="display:none;">
+        <div style="font-weight:800;">Locked for 5 Minutes</div>
+        <div style="font-size:12px;">Too many failed sign-in attempts.</div>
+        <div class="lockout-timer" id="lockoutTimer">05:00</div>
+      </div>
+      <button class="btn-outline" id="pinCancelBtn">Cancel</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="waModal">
+    <div class="modal-box">
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">WhatsApp Inquiry</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;" id="waNumberText"></p>
+      <a id="waDirectLink" target="_blank" rel="noopener" class="btn-dark" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px;">Open WhatsApp</a>
+      <button class="btn-outline" id="waCopyBtn">Copy WhatsApp Link</button>
+      <button class="btn-outline" id="waCloseBtn">Close</button>
+      <div id="waCopyMsg" class="msg-ok"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, addDoc, deleteDoc,
+      onSnapshot, query, where, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBuFf1LAR19s2qsX_4yEpd04l1zsCNM_pc",
+      authDomain: "auh-collection-ib.firebaseapp.com",
+      projectId: "auh-collection-ib",
+      storageBucket: "auh-collection-ib.firebasestorage.app",
+      messagingSenderId: "483834413954",
+      appId: "1:483834413954:web:c23f40edb8e6ba06e9459b",
+      measurementId: "G-T8NBSPME65"
+    };
+
+    const STORAGE_KEY = "AUH_COLLECTION_STATE_V4";
+    const LOCKOUT_MS = 5 * 60 * 1000;
+    const MAX_ATTEMPTS = 3;
+    const MAX_FILE_BYTES = 2 * 1024 * 1024;
+    const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&q=75";
+
+    const I18N = {
+      en: { tagline: "Gifts & Curated Boxes", todaysDeals: "TODAY'S DEALS", dealsDesc: "Special Combo Packs - Save up to 30%", collections: "Browse Gift Collections", featured: "Featured / Latest Items", viewAll: "View All →", seeAll: "See All →", reviewsTitle: "Customer Reviews", reviewsSub: "Approved by Admin · Real Customer Experiences", approvedReviews: "Approved Customer Reviews", submitReview: "Submit a Review (Pending Admin Approval)", sendApproval: "Send for Approval", yourBag: "Your Gift Bag", orderWa: "Order via WhatsApp", addToCart: "Add to Cart", navHome: "Home", navCategories: "Categories", navReviews: "Reviews", navBag: "Bag", searchPlaceholder: "Search gift boxes, watches, cartons..." },
+      ur: { tagline: "تحائف اور منتخب باکسز", todaysDeals: "آج کی خاص آفرز", dealsDesc: "اسپیشل کامبو پیک — 30% تک بچت", collections: "گفٹ کلیکشن دیکھیں", featured: "نمایاں / نئی اشیاء", viewAll: "سب دیکھیں ←", seeAll: "سب دیکھیں ←", reviewsTitle: "گاہکوں کے تبصرے", reviewsSub: "ایڈمن سے منظور شدہ · حقیقی تجربات", approvedReviews: "منظور شدہ تبصرے", submitReview: "تبصرہ بھیجیں (ایڈمن منظوری کے بعد ظاہر ہوگا)", sendApproval: "منظوری کے لیے بھیجیں", yourBag: "آپ کا گفٹ بیگ", orderWa: "واٹس ایپ پر آرڈر کریں", addToCart: "بیگ میں شامل کریں", navHome: "ہوم", navCategories: "اقسام", navReviews: "تبصرے", navBag: "بیگ", searchPlaceholder: "گفٹ باکس، گھڑیاں، کارٹن تلاش کریں..." },
+      ar: { tagline: "هدايا وصناديق مختارة", todaysDeals: "عروض اليوم", dealsDesc: "باقات كومبو مميزة - وفر حتى 30%", collections: "تصفح مجموعات الهدايا", featured: "الأحدث والمميزة", viewAll: "عرض الكل ←", seeAll: "عرض الكل ←", reviewsTitle: "آراء العملاء", reviewsSub: "معتمدة من الإدارة · تجارب حقيقية", approvedReviews: "التقييمات المعتمدة", submitReview: "أرسل تقييماً (بانتظار موافقة الإدارة)", sendApproval: "إرسال للموافقة", yourBag: "حقيبة الهدايا", orderWa: "اطلب عبر واتساب", addToCart: "أضف إلى الحقيبة", navHome: "الرئيسية", navCategories: "الأقسام", navReviews: "التقييمات", navBag: "الحقيبة", searchPlaceholder: "ابحث عن صناديق هدايا، ساعات، كراتين..." }
+    };
+
+    const defaultState = {
+      lang: "en",
+      activeCategory: "All",
+      security: { secretCode: "AUH2026", failedAttempts: 0, lockUntil: 0 },
+      settings: { whatsapp: "", customLogo: "" },
+      slides: [
+        { badge: "TODAY'S SPECIAL OFFER", subBadge: "Flat 25% OFF", title: "Curated Gift Box: Complete Gents & Ladies Sets", desc: "Premium watches, pens, perfumes & customized packaging.", cat: "Sale", img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=500&q=75" },
+        { badge: "SALE ZONE", subBadge: "50% or more", title: "Mega Clearance & Gift Sale", desc: "Discounted gift hampers and combo deals.", cat: "Sale", img: "https://images.unsplash.com/photo-1513885535751-8b9232bd345a?w=500&q=75" },
+        { badge: "WHOLESALE", subBadge: "Bulk Packs", title: "Full Carton Deals", desc: "Bulk cartons for resellers & events.", cat: "Cartons", img: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=500&q=75" }
+      ],
+      products: [
+        { id: "p1", name: "Luxury Gents Gift Box (Watch, Pen, Fragrance)", category: "Gents Hampers", price: 4999, oldPrice: 6500, tag: "Popular", onSale: true, status: "Available", img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&q=75" },
+        { id: "p2", name: "Elegant Ladies Bridal Gift Set", category: "Ladies Gift Sets", price: 5499, oldPrice: 6900, tag: "Limited Stock", onSale: false, status: "Made to Order", img: "https://images.unsplash.com/photo-1513885535751-8b9232bd345a?w=400&q=75" },
+        { id: "p3", name: "Royal Attar & Pen Duo", category: "Perfumes & Attar", price: 2800, oldPrice: 3500, tag: "Popular", onSale: true, status: "Available", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=75" },
+        { id: "p4", name: "Reseller Carton (24 Boxes)", category: "Cartons", price: 38000, oldPrice: 44000, tag: "Wholesale", onSale: false, status: "Out of Stock", img: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=400&q=75" }
+      ],
+      approvedReviews: [
+        { id: "r1", name: "Muhammad Ali (Verified Buyer)", stars: 5, text: "The customized gift box was beautiful, watch and pen quality exceeded expectations. Great packaging!", approved: true }
+      ],
+      pendingReviews: [],
+      orders: [],
+      bag: []
+    };
+
+    const firebaseEnabled = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+    let fbAuth = null, fbDb = null, fbStorage = null, fbUser = null;
+    let unsubOrders = null, unsubPending = null;
+
+    if (firebaseEnabled) {
+      const app = initializeApp(FIREBASE_CONFIG);
+      fbAuth = getAuth(app);
+      fbDb = getFirestore(app);
+      fbStorage = getStorage(app);
+      document.getElementById("syncStatus").textContent = "Firebase Live";
+    }
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          security: { ...defaultState.security, ...(parsed.security || {}) },
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+        };
+      } catch { return structuredClone(defaultState); }
+    }
+
+    let state = loadLocal();
+    let slideIdx = 0, adminUnlocked = false, logoTaps = 0, logoTapTimer = null, toastTimer = null, orderSubmitting = false;
+
+    function saveLocal() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function applyLang() {
+      const dict = I18N[state.lang] || I18N.en;
+      const isRtl = state.lang === "ur" || state.lang === "ar";
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isRtl ? "rtl" : "ltr";
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
+      document.getElementById("catSearch").placeholder = dict.searchPlaceholder;
+    }
+
+    function renderLogo() {
+      const box = document.getElementById("logoContainer");
+      if (state.settings.customLogo) {
+        box.innerHTML = `<img src="${esc(state.settings.customLogo)}" alt="AUH Logo" />`;
+      } else {
+        box.innerHTML = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="12" fill="#121214"/><path d="M32 10C26 10 22 14 20 18H44C42 14 38 10 32 10Z" fill="#f5ebd6"/><text x="32" y="38" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" font-family="Georgia, serif">AUH</text><line x1="12" y1="46" x2="52" y2="46" stroke="#f5ebd6" stroke-width="1.5"/><circle cx="32" cy="46" r="2.5" fill="#f5ebd6"/><text x="32" y="57" text-anchor="middle" fill="#e5e7eb" font-size="7" letter-spacing="1">COLLECTION</text></svg>`;
+      }
+    }
+
+    function renderHero() {
+      const slides = Array.isArray(state.slides) && state.slides.length ? state.slides : defaultState.slides;
+      const s = slides[slideIdx % slides.length];
+      document.getElementById("heroBadge").textContent = s.badge || "TODAY'S OFFER";
+      document.getElementById("heroSubBadge").textContent = s.subBadge || "Special";
+      document.getElementById("heroTitle").textContent = s.title || "AUH COLLECTION";
+      document.getElementById("heroDesc").textContent = s.desc || "";
+      document.getElementById("heroImg").src = s.img || FALLBACK_IMG;
+      document.getElementById("heroCard").onclick = () => { state.activeCategory = s.cat || "All"; switchTab("categories"); };
+      const dots = document.getElementById("heroDots");
+      dots.innerHTML = slides.map((_, i) => `<button class="dot ${i === (slideIdx % slides.length) ? "active" : ""}" data-i="${i}"></button>`).join("");
+      dots.querySelectorAll(".dot").forEach(d => d.onclick = () => { slideIdx = Number(d.dataset.i); renderHero(); });
+    }
+
+    function getCategories() { return ["All", "Sale", ...new Set(state.products.map(p => p.category).filter(Boolean))]; }
+    function renderChips(containerId, onPick) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = getCategories().map(c => `<button class="chip ${state.activeCategory === c ? "active" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+      el.querySelectorAll(".chip").forEach(btn => btn.onclick = () => { state.activeCategory = btn.dataset.c; onPick(); });
+    }
+
+    function getDiscountPct(p) {
+      const oldP = Number(p.oldPrice || 0);
+      const curP = Number(p.price || 0);
+      return oldP > curP && curP > 0 ? Math.round(((oldP - curP) / oldP) * 100) : 0;
+    }
+
+    function prodCardHtml(p) {
+      const titleText = p.name || p.title || "Gift Item";
+      const addLabel = (I18N[state.lang] || I18N.en).addToCart;
+      const out = p.status === "Out of Stock";
+      const badge = out ? "Out of Stock" : (p.tag || p.status || "");
+      const off = getDiscountPct(p);
+      return `
+        <div class="prod-card">
+          <div>
+            <div class="img-wrap" onclick="window.__auh.openProd('${esc(p.id)}')">
+              <img class="prod-img" src="${esc(p.img || FALLBACK_IMG)}" alt="${esc(titleText)}" loading="lazy" />
+              ${off > 0 ? `<span class="off-badge">${off}% OFF</span>` : (p.onSale ? `<span class="off-badge">SALE</span>` : "")}
+              ${badge ? `<span class="tag-badge">${esc(badge)}</span>` : ""}
+            </div>
+            <div class="prod-name" onclick="window.__auh.openProd('${esc(p.id)}')">${esc(titleText)}</div>
+            <div class="price-row">
+              <strong>Rs. ${Number(p.price || 0).toLocaleString()}</strong>
+              ${off > 0 ? `<span class="old-price">Rs. ${Number(p.oldPrice).toLocaleString()}</span>` : ""}
+            </div>
+          </div>
+          <button class="btn-dark" ${out ? "disabled" : ""} onclick="window.__auh.addBag('${esc(p.id)}')">${out ? "Out of Stock" : esc(addLabel)}</button>
+        </div>`;
+    }
+
+    function renderProducts() {
+      const cat = state.activeCategory;
+      const list = cat === "All"
+        ? state.products
+        : cat === "Sale"
+          ? state.products.filter(p => p.onSale || getDiscountPct(p) > 0)
+          : state.products.filter(p => p.category === cat);
+      document.getElementById("featuredGrid").innerHTML = state.products.slice(0, 4).map(prodCardHtml).join("");
+      const q = (document.getElementById("catSearch").value || "").trim().toLowerCase();
+      const filtered = list.filter(p => !q || (p.name || p.title || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q));
+      document.getElementById("catGrid").innerHTML = filtered.map(prodCardHtml).join("") || `<p style="font-size:12px;color:var(--muted);">No items found.</p>`;
+    }
+
+    function renderBag() {
+      const totalQty = state.bag.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("bagCount").textContent = totalQty;
+      const wrap = document.getElementById("bagItems");
+      if (!state.bag.length) {
+        wrap.innerHTML = `<p style="font-size:13px;color:var(--muted);">Your bag is empty.</p>`;
+        document.getElementById("bagTotal").textContent = "";
+        return;
+      }
+      wrap.innerHTML = state.bag.map(i => `
+        <div class="review-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div style="font-weight:700;font-size:13px;">${esc(i.name)}</div>
+            <div style="font-size:12px;color:var(--muted);">Rs. ${Number(i.price * i.qty).toLocaleString()}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="window.__auh.qty('${esc(i.id)}',-1)">−</button>
+            <span style="font-size:12px;font-weight:800;min-width:16px;text-align:center;">${i.qty}</span>
+            <button class="qty-btn" onclick="window.__auh.qty('${esc(i.id)}',1)">+</button>
+          </div>
+        </div>`).join("");
+      const sum = state.bag.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("bagTotal").textContent = `Total: Rs. ${sum.toLocaleString()}`;
+    }
+
+    function renderReviews() {
+      const html = state.approvedReviews.length
+        ? state.approvedReviews.map(r => `<div class="review-card"><div class="stars">${"★".repeat(Number(r.stars || 5))}${"☆".repeat(Math.max(0, 5 - Number(r.stars || 5)))}</div><div style="font-size:12.5px;margin-bottom:6px;line-height:1.4;">"${esc(r.text)}"</div><div style="font-size:11px;color:var(--muted);">— ${esc(r.name)}</div></div>`).join("")
+        : `<p style="font-size:12px;color:var(--muted);">No approved reviews yet.</p>`;
+      document.getElementById("homeReviews").innerHTML = html;
+      document.getElementById("reviewsList").innerHTML = html;
+    }
+
+    function renderAdminProducts() {
+      document.getElementById("adminProdList").innerHTML = state.products.map(p => {
+        const off = getDiscountPct(p);
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid var(--admin-border);padding-top:8px;margin-top:8px;">
+            <div style="font-size:12px;">
+              <strong>${esc(p.name || p.title)}</strong><br/>
+              <span style="color:#cbd5e1;">Rs. ${Number(p.price || 0).toLocaleString()}${off ? ` (was ${Number(p.oldPrice).toLocaleString()}, ${off}% OFF)` : ""} · ${esc(p.status || "Available")}</span>
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0;">
+              <button class="btn-gold" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onclick="window.__auh.editProd('${esc(p.id)}')">Edit</button>
+              <button class="btn-outline" style="width:auto;margin:0;padding:4px 8px;font-size:11px;" onclick="window.__auh.delProd('${esc(p.id)}')">Delete</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function resetProdForm() {
+      document.getElementById("editProdId").value = "";
+      document.getElementById("prodFormTitle").textContent = "Add / Edit Gift Item";
+      document.getElementById("cancelEditBtn").style.display = "none";
+      ["newProdName", "newProdCat", "newProdPrice", "newProdOldPrice", "newProdTag", "newProdImg", "newProdFile"].forEach(id => { document.getElementById(id).value = ""; });
+      document.getElementById("newProdOnSale").checked = false;
+      document.getElementById("newProdStatus").value = "Available";
+    }
+
+    function renderPendingReviews() {
+      const el = document.getElementById("pendingReviewsList");
+      if (!state.pendingReviews.length) { el.innerHTML = `<p style="font-size:12px;color:#cbd5e1;">No pending reviews.</p>`; return; }
+      el.innerHTML = state.pendingReviews.map((r, idx) => `
+        <div style="border-top:1px solid var(--admin-border);padding-top:8px;margin-top:8px;">
+          <div style="font-size:12px;font-weight:700;">${esc(r.name)} (${esc(r.stars)}★)</div>
+          <div style="font-size:12px;color:#e2e8f0;margin:4px 0;">${esc(r.text)}</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-gold" style="padding:5px;" onclick="window.__auh.approve(${idx})">Approve</button>
+            <button class="btn-outline" style="margin:0;padding:5px;" onclick="window.__auh.reject(${idx})">Reject</button>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderAdminOrders() {
+      const el = document.getElementById("adminOrdersList");
+      if (!state.orders.length) { el.innerHTML = `<p style="font-size:12px;color:#cbd5e1;">No orders loaded.</p>`; return; }
+      el.innerHTML = state.orders.slice(0, 10).map(o => `<div style="border-top:1px solid var(--admin-border);padding-top:7px;margin-top:7px;font-size:12px;"><strong>${esc(o.customerName)}</strong> (${esc(o.phone)}) — Rs. ${Number(o.total || 0).toLocaleString()} <span style="color:#fde68a;">[${esc(o.status || "pending")}]</span></div>`).join("");
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${tab}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      if (tab === "categories") { renderChips("catChips", renderProducts); renderProducts(); }
+    }
+
+    function closeDrawer() { document.getElementById("menuDrawer").classList.remove("open"); }
+
+    function syncLockoutUI() {
+      const remaining = state.security.lockUntil - Date.now();
+      const formArea = document.getElementById("pinFormArea");
+      const lockArea = document.getElementById("lockoutArea");
+      if (remaining > 0) {
+        formArea.style.display = "none"; lockArea.style.display = "block";
+        const s = Math.ceil(remaining / 1000);
+        document.getElementById("lockoutTimer").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      } else { formArea.style.display = "block"; lockArea.style.display = "none"; }
+    }
+
+    function openPinModal() {
+      document.getElementById("pinError").textContent = "";
+      document.getElementById("fbPassword").value = "";
+      syncLockoutUI();
+      document.getElementById("pinModal").classList.add("open");
+    }
+
+    setInterval(() => { if (document.getElementById("pinModal").classList.contains("open")) syncLockoutUI(); }, 1000);
+
+    document.getElementById("pinSubmitBtn").onclick = async () => {
+      if (Date.now() < state.security.lockUntil) { syncLockoutUI(); return; }
+      if (!firebaseEnabled) {
+        document.getElementById("pinError").textContent = "Firebase Auth is required for owner login.";
+        return;
+      }
+      const email = document.getElementById("fbEmail").value.trim();
+      const pass = document.getElementById("fbPassword").value;
+      if (!email || !pass) {
+        document.getElementById("pinError").textContent = "Enter owner email and password.";
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(fbAuth, email, pass);
+        state.security.failedAttempts = 0; state.security.lockUntil = 0; saveLocal();
+        adminUnlocked = true;
+        document.getElementById("pinModal").classList.remove("open");
+        populateAdminFields();
+        switchTab("admin");
+      } catch (e) {
+        state.security.failedAttempts += 1;
+        if (state.security.failedAttempts >= MAX_ATTEMPTS) {
+          state.security.lockUntil = Date.now() + LOCKOUT_MS;
+          state.security.failedAttempts = 0;
+        }
+        saveLocal(); syncLockoutUI();
+        document.getElementById("pinError").textContent = e.message || "Sign-in failed.";
+      }
+    };
+
+    document.getElementById("pinCancelBtn").onclick = () => document.getElementById("pinModal").classList.remove("open");
+    document.getElementById("adminLockBtn").onclick = () => { adminUnlocked = false; switchTab("home"); };
+    document.getElementById("firebaseSignOutBtn").onclick = async () => { if (firebaseEnabled && fbAuth) await signOut(fbAuth); adminUnlocked = false; switchTab("home"); };
+    document.getElementById("cancelEditBtn").onclick = resetProdForm;
+
+    function populateAdminFields() {
+      document.getElementById("setWa").value = state.settings.whatsapp || "";
+      document.getElementById("setSecretCode").value = state.security.secretCode || "";
+      document.getElementById("adminAuthStatus").textContent = firebaseEnabled ? `Firebase Email: ${fbUser?.email || "Not signed in"}` : "Mode: Local Preview";
+      renderAdminProducts(); renderPendingReviews(); renderAdminOrders();
+    }
+
+    async function uploadImageIfSelected(fileInputId, fallbackUrl) {
+      const file = document.getElementById(fileInputId).files[0];
+      if (!file) return fallbackUrl || FALLBACK_IMG;
+      if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+        throw new Error("Only JPG, PNG, or WEBP images are allowed.");
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        throw new Error("Image must be 2MB or smaller.");
+      }
+      if (firebaseEnabled && fbStorage && fbUser) {
+        const storageRef = ref(fbStorage, `auh/${Date.now()}_${file.name}`);
+        await uploadBytes(storageRef, file);
+        return await getDownloadURL(storageRef);
+      }
+      return await new Promise(resolve => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(file); });
+    }
+
+    document.getElementById("addProdBtn").onclick = async () => {
+      const msgEl = document.getElementById("adminProdMsg");
+      msgEl.textContent = "";
+      try {
+        const editId = document.getElementById("editProdId").value.trim();
+        const existing = editId ? state.products.find(p => String(p.id) === editId) : null;
+        const name = document.getElementById("newProdName").value.trim();
+        const category = document.getElementById("newProdCat").value.trim() || "General Gifts";
+        const price = Number(document.getElementById("newProdPrice").value);
+        const rawOld = Number(document.getElementById("newProdOldPrice").value);
+        const oldPrice = rawOld > price ? rawOld : null;
+        const tag = document.getElementById("newProdTag").value.trim() || (oldPrice ? "Sale" : "New");
+        const onSale = document.getElementById("newProdOnSale").checked || Boolean(oldPrice);
+        const status = document.getElementById("newProdStatus").value;
+        const manualUrl = document.getElementById("newProdImg").value.trim() || existing?.img || "";
+        if (!name || !price) return;
+        const img = await uploadImageIfSelected("newProdFile", manualUrl);
+        const prod = { id: existing ? existing.id : `p_${Date.now()}`, title: name, name, category, price, oldPrice, tag, onSale, status, img };
+        if (firebaseEnabled && fbUser) {
+          await setDoc(doc(fbDb, "products", prod.id), prod, { merge: true });
+        } else {
+          state.products = existing ? state.products.map(p => String(p.id) === editId ? prod : p) : [prod, ...state.products];
+          saveLocal();
+        }
+        resetProdForm();
+        renderChips("homeChips", renderProducts); renderProducts(); renderAdminProducts();
+        msgEl.textContent = existing ? "Item updated." : "Item saved.";
+      } catch (e) {
+        msgEl.textContent = e.message || "Could not save item.";
+      }
+    };
+
+    document.getElementById("addSlideBtn").onclick = async () => {
+      const title = document.getElementById("slideTitle").value.trim();
+      if (!title) return;
+      const slide = {
+        badge: "SALE OFFER",
+        subBadge: document.getElementById("slideSubBadge").value.trim() || "Special Offer",
+        title,
+        desc: "Curated AUH COLLECTION deal.",
+        cat: document.getElementById("slideCat").value.trim() || "All",
+        img: document.getElementById("slideImg").value.trim() || FALLBACK_IMG
+      };
+      state.slides.push(slide);
+      if (firebaseEnabled && fbUser) await setDoc(doc(fbDb, "settings", "general"), { slides: state.slides }, { merge: true });
+      saveLocal(); slideIdx = state.slides.length - 1; renderHero();
+      ["slideTitle", "slideSubBadge", "slideCat", "slideImg"].forEach(id => { document.getElementById(id).value = ""; });
+      document.getElementById("slideMsg").textContent = "Slide added.";
+    };
+
+    document.getElementById("setLogoFile").onchange = async () => {
+      try {
+        state.settings.customLogo = await uploadImageIfSelected("setLogoFile", "");
+        if (firebaseEnabled && fbUser) await setDoc(doc(fbDb, "settings", "general"), state.settings, { merge: true });
+        saveLocal(); renderLogo();
+      } catch (e) {
+        document.getElementById("settingsMsg").textContent = e.message || "Logo upload failed.";
+      }
+    };
+
+    document.getElementById("resetLogoBtn").onclick = async () => {
+      state.settings.customLogo = "";
+      if (firebaseEnabled && fbUser) await setDoc(doc(fbDb, "settings", "general"), state.settings, { merge: true });
+      saveLocal(); renderLogo();
+    };
+
+    document.getElementById("saveSettingsBtn").onclick = async () => {
+      state.settings.whatsapp = document.getElementById("setWa").value.replace(/\D/g, "");
+      const code = document.getElementById("setSecretCode").value.trim();
+      if (code) state.security.secretCode = code;
+      if (firebaseEnabled && fbUser) await setDoc(doc(fbDb, "settings", "general"), { whatsapp: state.settings.whatsapp, customLogo: state.settings.customLogo, slides: state.slides }, { merge: true });
+      saveLocal();
+      document.getElementById("settingsMsg").textContent = "Settings saved.";
+    };
+
+    document.getElementById("revSubmitBtn").onclick = async () => {
+      const name = document.getElementById("revName").value.trim();
+      const stars = Number(document.getElementById("revStars").value);
+      const text = document.getElementById("revText").value.trim();
+      if (!name || !text) return;
+      if (firebaseEnabled) {
+        await addDoc(collection(fbDb, "reviews"), { name, stars, text, approved: false, createdAt: serverTimestamp() });
+      } else {
+        state.pendingReviews.unshift({ id: `r_${Date.now()}`, name, stars, text, approved: false }); saveLocal();
+      }
+      document.getElementById("revName").value = ""; document.getElementById("revText").value = "";
+      document.getElementById("revMsg").innerHTML = `<span class="msg-ok">Submitted for admin approval.</span>`;
+    };
+
+    function openWhatsApp(customMsg) {
+      const num = state.settings.whatsapp || "923000000000";
+      const text = encodeURIComponent(customMsg || "Assalam-o-Alaikum AUH COLLECTION, I would like to inquire about gift items.");
+      const url = `https://wa.me/${num}?text=${text}`;
+      document.getElementById("waNumberText").textContent = state.settings.whatsapp ? `Number: +${state.settings.whatsapp}` : "Set WhatsApp number in Admin Settings.";
+      document.getElementById("waDirectLink").href = url;
+      document.getElementById("waCopyMsg").textContent = "";
+      document.getElementById("waCopyBtn").onclick = () => { navigator.clipboard?.writeText(url).catch(() => {}); document.getElementById("waCopyMsg").textContent = "Copied."; };
+      document.getElementById("waModal").classList.add("open");
+    }
+
+    document.getElementById("checkoutBtn").onclick = async () => {
+      if (orderSubmitting || !state.bag.length) return;
+      const customerName = document.getElementById("ordName").value.trim();
+      const phone = document.getElementById("ordPhone").value.trim();
+      const address = document.getElementById("ordAddress").value.trim();
+      const paymentMethod = document.getElementById("ordPayment").value || "cod";
+      if (!customerName || !phone || !address) {
+        document.getElementById("orderMsg").innerHTML = `<span class="msg-err">Enter Name, Mobile, and Address.</span>`;
+        return;
+      }
+      orderSubmitting = true;
+      const btn = document.getElementById("checkoutBtn");
+      btn.disabled = true;
+      const bagSnapshot = [...state.bag];
+      const sum = bagSnapshot.reduce((s, i) => s + i.price * i.qty, 0);
+      let orderRefId = `LOCAL-${Date.now()}`;
+      try {
+        if (firebaseEnabled) {
+          const refDoc = await addDoc(collection(fbDb, "orders"), {
+            customerName, phone, address, paymentMethod,
+            items: bagSnapshot.map(i => ({ id: String(i.id), name: i.name, price: i.price, qty: i.qty })),
+            total: sum, status: "pending", createdAt: serverTimestamp()
+          });
+          orderRefId = refDoc.id;
+        } else {
+          state.orders.unshift({ id: orderRefId, customerName, phone, total: sum, status: "pending" });
+          saveLocal();
+        }
+        state.bag = []; saveLocal(); renderBag();
+        const lines = bagSnapshot.map(i => `• ${i.name} x${i.qty} (Rs. ${i.price * i.qty})`).join("\n");
+        openWhatsApp(`Order #${orderRefId} — AUH COLLECTION\nName: ${customerName}\nMobile: ${phone}\nPayment: ${paymentMethod.toUpperCase()}\nAddress: ${address}\n${lines}\nTotal: Rs. ${sum.toLocaleString()}`);
+        document.getElementById("orderMsg").innerHTML = `<span class="msg-ok">Order #${esc(orderRefId)} saved.</span>`;
+      } catch (e) {
+        document.getElementById("orderMsg").innerHTML = `<span class="msg-err">${esc(e.message || "Could not save order.")}</span>`;
+      } finally {
+        orderSubmitting = false; btn.disabled = false;
+      }
+    };
+
+    document.getElementById("catSearch").addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      if (val && val === state.security.secretCode) { e.target.value = ""; openPinModal(); return; }
+      renderProducts();
+    });
+    document.getElementById("brandTrigger").onclick = () => {
+      logoTaps += 1; clearTimeout(logoTapTimer); logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1400);
+      if (logoTaps >= 5) { logoTaps = 0; openPinModal(); }
+    };
+    document.getElementById("waFab").onclick = () => openWhatsApp();
+    document.getElementById("waCloseBtn").onclick = () => document.getElementById("waModal").classList.remove("open");
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
+    document.getElementById("topBagBtn").onclick = () => switchTab("bag");
+    document.getElementById("topSearchBtn").onclick = () => { switchTab("categories"); setTimeout(() => document.getElementById("catSearch").focus(), 60); };
+    document.getElementById("menuBtn").onclick = () => document.getElementById("menuDrawer").classList.add("open");
+    document.getElementById("menuCloseBtn").onclick = closeDrawer;
+    document.getElementById("drawerHomeBtn").onclick = () => { switchTab("home"); closeDrawer(); };
+    document.getElementById("drawerCatsBtn").onclick = () => { switchTab("categories"); closeDrawer(); };
+    document.getElementById("drawerReviewsBtn").onclick = () => { switchTab("reviews"); closeDrawer(); };
+    document.getElementById("drawerBagBtn").onclick = () => { switchTab("bag"); closeDrawer(); };
+    document.getElementById("drawerWaBtn").onclick = () => { closeDrawer(); openWhatsApp(); };
+    document.getElementById("homeSeeReviewsBtn").onclick = () => switchTab("reviews");
+    document.getElementById("dealsStrip").onclick = () => { state.activeCategory = "Sale"; switchTab("categories"); };
+    document.querySelectorAll("[data-go-cat]").forEach(btn => btn.onclick = () => { state.activeCategory = btn.dataset.goCat; switchTab("categories"); });
+    document.querySelectorAll(".lang-btn").forEach(btn => btn.onclick = () => { state.lang = btn.dataset.lang; saveLocal(); applyLang(); renderProducts(); });
+
+    window.__auh = {
+      addBag(id) {
+        const prod = state.products.find(p => String(p.id) === String(id));
+        if (!prod || prod.status === "Out of Stock") return;
+        const label = prod.name || prod.title || "Gift Item";
+        const existing = state.bag.find(i => String(i.id) === String(id));
+        if (existing) existing.qty += 1; else state.bag.push({ id: prod.id, name: label, price: Number(prod.price || 0), qty: 1 });
+        saveLocal(); renderBag(); showToast("Added to Gift Bag");
+      },
+      qty(id, d) {
+        const item = state.bag.find(i => String(i.id) === String(id));
+        if (!item) return;
+        item.qty += d;
+        if (item.qty <= 0) state.bag = state.bag.filter(i => String(i.id) !== String(id));
+        saveLocal(); renderBag();
+      },
+      openProd(id) {
+        const p = state.products.find(x => String(x.id) === String(id));
+        if (!p) return;
+        const titleText = p.name || p.title || "Gift Item";
+        const out = p.status === "Out of Stock";
+        const off = getDiscountPct(p);
+        document.getElementById("prodModalBody").innerHTML = `
+          <img src="${esc(p.img || FALLBACK_IMG)}" alt="${esc(titleText)}" style="width:100%;height:190px;object-fit:cover;border-radius:14px;margin-bottom:12px;" />
+          <div class="pill-gold">${esc(p.category)} · ${esc(p.status || "Available")}${off ? ` · ${off}% OFF` : ""}</div>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">${esc(titleText)}</h3>
+          <div class="price-row" style="margin-bottom:12px;"><strong>Rs. ${Number(p.price || 0).toLocaleString()}</strong>${off ? `<span class="old-price">Rs. ${Number(p.oldPrice).toLocaleString()}</span>` : ""}</div>
+          <button class="btn-dark" ${out ? "disabled" : ""} onclick="window.__auh.addBag('${esc(p.id)}');document.getElementById('prodModal').classList.remove('open');">${out ? "Out of Stock" : "Add to Cart"}</button>
+          <button class="btn-outline" onclick="document.getElementById('prodModal').classList.remove('open');">Close</button>`;
+        document.getElementById("prodModal").classList.add("open");
+      },
+      editProd(id) {
+        const p = state.products.find(x => String(x.id) === String(id));
+        if (!p) return;
+        document.getElementById("editProdId").value = p.id;
+        document.getElementById("prodFormTitle").textContent = "Editing Item";
+        document.getElementById("cancelEditBtn").style.display = "inline-block";
+        document.getElementById("newProdName").value = p.name || p.title || "";
+        document.getElementById("newProdCat").value = p.category || "";
+        document.getElementById("newProdPrice").value = p.price || "";
+        document.getElementById("newProdOldPrice").value = p.oldPrice || "";
+        document.getElementById("newProdTag").value = p.tag || "";
+        document.getElementById("newProdOnSale").checked = Boolean(p.onSale);
+        document.getElementById("newProdStatus").value = p.status || "Available";
+        document.getElementById("newProdImg").value = p.img || "";
+        document.getElementById("newProdName").scrollIntoView({ behavior: "smooth" });
+      },
+      async delProd(id) {
+        if (!confirm("Delete this item?")) return;
+        if (firebaseEnabled && fbUser) await deleteDoc(doc(fbDb, "products", String(id)));
+        else { state.products = state.products.filter(p => String(p.id) !== String(id)); saveLocal(); }
+        renderChips("homeChips", renderProducts); renderProducts(); renderAdminProducts();
+      },
+      async approve(i) {
+        const r = state.pendingReviews[i]; if (!r) return;
+        if (firebaseEnabled && fbUser && r.id) await setDoc(doc(fbDb, "reviews", r.id), { approved: true }, { merge: true });
+        else { state.pendingReviews.splice(i, 1); state.approvedReviews.unshift({ ...r, approved: true }); saveLocal(); }
+        renderReviews(); renderPendingReviews();
+      },
+      async reject(i) {
+        const r = state.pendingReviews[i]; if (!r) return;
+        if (firebaseEnabled && fbUser && r.id) await deleteDoc(doc(fbDb, "reviews", r.id));
+        else { state.pendingReviews.splice(i, 1); saveLocal(); }
+        renderPendingReviews();
+      }
+    };
+
+    if (firebaseEnabled) {
+      onSnapshot(collection(fbDb, "products"), (snap) => {
+        state.products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderChips("homeChips", renderProducts); renderProducts(); if (adminUnlocked) renderAdminProducts();
+      });
+      onSnapshot(doc(fbDb, "settings", "general"), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        state.settings = { ...state.settings, ...d };
+        if (Array.isArray(d.slides) && d.slides.length) { state.slides = d.slides; slideIdx = 0; renderHero(); }
+        renderLogo();
+      });
+      onSnapshot(query(collection(fbDb, "reviews"), where("approved", "==", true)), (snap) => {
+        state.approvedReviews = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderReviews();
+      });
+      onAuthStateChanged(fbAuth, (user) => {
+        fbUser = user;
+        unsubOrders?.(); unsubPending?.();
+        if (user) {
+          unsubPending = onSnapshot(query(collection(fbDb, "reviews"), where("approved", "==", false)), (snap) => {
+            state.pendingReviews = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            if (adminUnlocked) renderPendingReviews();
+          });
+          unsubOrders = onSnapshot(query(collection(fbDb, "orders"), orderBy("createdAt", "desc")), (snap) => {
+            state.orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            if (adminUnlocked) renderAdminOrders();
+          });
+        }
+        if (adminUnlocked) populateAdminFields();
+      });
+    }
+
+    setInterval(() => {
+      const len = Array.isArray(state.slides) ? state.slides.length : 0;
+      if (!len) return;
+      slideIdx = (slideIdx + 1) % len;
+      renderHero();
+    }, 3000);
+    applyLang(); renderLogo(); renderHero(); renderChips("homeChips", renderProducts); renderProducts(); renderReviews(); renderBag();
+  </script>
+</body>
+</html>
